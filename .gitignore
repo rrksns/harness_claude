@@ -1,0 +1,45 @@
+# OS / IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Logs / runtime
+*.log
+*.pid
+*.seed
+
+# Dependency dirs (added when used by a project)
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.egg-info/
+
+# Build outputs
+dist/
+build/
+coverage/
+.next/
+.nuxt/
+out/
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+
+# Harness-specific
+# 작업 산출물은 폴더는 유지하되 내용물은 추적하지 않음 (.gitkeep만 추적)
+artifacts/*
+!artifacts/.gitkeep
+
+# 개인용 로컬 설정 (settings.local.json 등)
+.claude/local/
+.claude/settings.local.json
+
+# bkit 호환 (혹시 사용자가 bkit도 함께 쓸 때)
+.bkit/runtime/
+.bkit/snapshots/

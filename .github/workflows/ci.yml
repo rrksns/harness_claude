@@ -1,0 +1,26 @@
+# PR + main push 마다 본 프레임워크의 self-host 검증을 실행한다.
+# 새 프로젝트가 이 template 을 가져가 쓰면 동일한 워크플로우로 자기 stack 검증이 돌아간다.
+name: ci
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install shellcheck
+        run: sudo apt-get update -y && sudo apt-get install -y shellcheck
+
+      - name: Make scripts/hooks executable
+        run: |
+          chmod +x .claude/hooks/*.sh scripts/*.sh tests/hook_tests/*.sh
+
+      - name: Run scripts/run_verify.sh
+        run: bash scripts/run_verify.sh

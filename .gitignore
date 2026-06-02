@@ -40,6 +40,5 @@ artifacts/*
 .claude/local/
 .claude/settings.local.json
 
-# bkit 호환 (혹시 사용자가 bkit도 함께 쓸 때)
-.bkit/runtime/
-.bkit/snapshots/
+# bkit 차단 (본 프레임워크는 bkit과 무관. 다른 도구가 임의로 생성하지 못하도록 차단)
+.bkit/

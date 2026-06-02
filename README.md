@@ -34,11 +34,11 @@
 ```
 harness_claude/
 ├── .claude/
-│   ├── agents/              # 6개 범용 서브에이전트
-│   ├── commands/            # 5단계 슬래시 명령
-│   ├── skills/              # 9개 절차적 스킬
+│   ├── agents/              # 5개 stage 전담 에이전트 (planner/prd-writer/executor/verifier/fixer)
+│   ├── commands/            # 5개 슬래시 명령 (/plan /prd /execute /verify /fix)
+│   ├── skills/              # 5개 워크플로우 트리거 스킬
 │   ├── hooks/               # 6개 가드레일 스크립트
-│   └── settings.json        # 권한·훅 등록·기본 모델
+│   └── settings.json        # 권한·훅 등록
 ├── docs/                    # 프로젝트 영구 문서 (사용자가 채움)
 │   ├── ARCHITECTURE.md
 │   ├── PROJECT_BRIEF.md
@@ -64,14 +64,31 @@ harness_claude/
 1. **Evidence before claim** — verify 산출물 없이 "완료" 선언 불가, 훅이 가드.
 2. **Artifact per feature, not per phase** — 한 폴더에 5단계 누적.
 3. **Loop is first-class** — verify↔fix 자동 반복, 사용자는 escalation만 본다.
-4. **Minimal core, skill-extensible** — 6 agents / 9 skills / 6 hooks 출발선.
+4. **Minimal core, skill-extensible** — 5 agents / 5 skills / 6 hooks 출발선 (v1).
 5. **Template, not framework dependency** — fork 후 자유 수정, 업스트림 의존 없음.
 
 ## 현재 상태
 
-**v0.1 (스캐폴딩)** — 루트 폴더 구조와 메타 파일만 존재. 나머지 구성요소는 순차 구현 예정.
+**v1.0 — 핵심 구조 완료**. 자기 검증 자동화 + 다른 프로젝트로의 template 사용 모두 가능.
 
-구현 로드맵: [`plans/elegant-strolling-metcalfe.md`](https://github.com/) (로컬 플랜 파일 참조)
+| 구성 | 수량 | 위치 |
+|---|---|---|
+| 슬래시 명령 | 5 | `.claude/commands/` |
+| 워크플로우 스킬 | 5 | `.claude/skills/<name>/SKILL.md` |
+| Stage 에이전트 | 5 | `.claude/agents/` |
+| 가드레일 hook | 6 | `.claude/hooks/` |
+| 산출물 템플릿 | 5 | `templates/` |
+| 자동화 스크립트 | 3 | `scripts/` |
+| Hook 단위 테스트 | 27 cases | `tests/hook_tests/run_all.sh` |
+| CI workflow | 1 | `.github/workflows/ci.yml` |
+| Template-cleanup workflow | 1 | `.github/template-cleanup.yml` |
+
+검증: `bash scripts/run_verify.sh` → 27/27 hook 테스트 PASS + green.
+
+### v2 후보 (미진행)
+- parallel-coordinator 에이전트 + dispatching 스킬
+- template-cleanup workflow 의 자동 placeholder 치환 (현 v1 은 안내 체크리스트만 출력)
+- dogfooding: 본 저장소를 본 워크플로우로 발전시키는 첫 feature
 
 ## 라이선스
 

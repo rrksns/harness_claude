@@ -79,5 +79,14 @@
 
 ---
 
-> **마지막 업데이트**: `<YYYY-MM-DD>`
+> **마지막 업데이트**: Template 골격 — 새 프로젝트는 이 줄을 본인 시각으로 갱신할 것.
 > **유지보수자**: `<이름 / 팀>`
+
+---
+
+### 본 저장소(harness_claude self-host)에 적용 시
+본 저장소 자체가 프레임워크이자 자기 자신의 dogfooding 대상이다. Template 사용자가 아닌 본 저장소 기여자는 다음을 기억할 것.
+- Language: bash + markdown (코드 빌드 없음)
+- Test: `tests/hook_tests/` (hook 단위 테스트)
+- Verify: `scripts/run_verify.sh` 가 hook 테스트 + (선택) shellcheck 만 실행
+- 본 저장소 작업도 `/plan → /prd → /execute → /verify → /fix` 워크플로우 적용 (dogfooding)

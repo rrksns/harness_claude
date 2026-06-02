@@ -52,6 +52,30 @@ harness_claude/
 └── README.md
 ```
 
+## 구성 요소
+
+### Hooks (자동 가드레일, `.claude/hooks/`)
+
+| Hook | Event | 역할 |
+|---|---|---|
+| `welcome.sh` | SessionStart | 활성 feature와 5단계 진행 상황 안내 |
+| `block-dangerous.sh` | PreToolUse(Bash) | `settings.json` deny 목록 보완, 위험 명령 추가 차단 |
+| `docs-sync-check.sh` | PreToolUse(Bash) | `git commit` 직전 문서(README/CLAUDE.md/docs/) 미동기 소프트 리마인더 |
+| `prd-gate.sh` | PreToolUse(Write\|Edit) | execute 진입 전 `prd.md` 존재 강제 |
+| `verify-suggest.sh` | PostToolUse(Write\|Edit) | 코드 수정 후 `verify.md` 가 stale 이면 `/verify` 안내 |
+| `auto-verify.sh` | Stop | execute/fix 종료 시 verify 미실행을 사용자에게 안내 |
+| `escalate.sh` | StopFailure | verify-fix 루프 실패 또는 hook 실패 시 escalation |
+
+### Skills (워크플로우 트리거, `.claude/skills/`)
+
+| Skill | 트리거 키워드 | 역할 |
+|---|---|---|
+| `plan-feature` | "새 기능", "시작하자", "plan" | `/plan` 단계 진입 안내 |
+| `write-prd` | "prd", "요구사항", "수용 기준" | 테스트 목록 포함 PRD 작성 |
+| `execute-tdd` | "구현", "TDD", "만들어줘" | RED → GREEN → IMPROVE 사이클 진행 |
+| `verify-evidence` | "검증", "통과했어?", "끝났어?" | Evidence-Based 완료 선언 강제 |
+| `fix-loop` | "실패", "fix", "고쳐줘" | root cause 패치 + 자동 재verify (최대 3회) |
+
 ## 시작하기 (이 template을 사용하는 프로젝트 개발자용)
 
 1. GitHub에서 **Use this template** → 새 저장소 생성
@@ -76,7 +100,7 @@ harness_claude/
 | 슬래시 명령 | 5 | `.claude/commands/` |
 | 워크플로우 스킬 | 5 | `.claude/skills/<name>/SKILL.md` |
 | Stage 에이전트 | 5 | `.claude/agents/` |
-| 가드레일 hook | 6 | `.claude/hooks/` |
+| 가드레일 hook | 7 | `.claude/hooks/` |
 | 산출물 템플릿 | 5 | `templates/` |
 | 자동화 스크립트 | 3 | `scripts/` |
 | Hook 단위 테스트 | 27 cases | `tests/hook_tests/run_all.sh` |
